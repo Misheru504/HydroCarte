@@ -4,18 +4,19 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "python3 scripts/sites_traitement.py && vite",
-    "build": "python3 scripts/sites_traitement.py && vite build",
+    "dev": "vite",
+    "build": "npm run create-data && vite build",
     "preview": "vite preview",
-    "create-data": "python3 scripts/sites_traitement.py"
+    "create-data": "python3 scripts/sites_traitement.py && python3 scripts/stations_traitement.py && python3 scripts/fraicheur_traitement.py",
+    "test:e2e": "playwright test"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "@vitejs/plugin-vue": "^6.0.9",
     "vite": "^8.2.0"
   },
   "dependencies": {
-    "bootstrap": "^5.3.8",
-    "bootstrap-icons": "^1.13.1",
     "maplibre-gl": "^6.4.1",
     "vue": "^3.5.43"
   }

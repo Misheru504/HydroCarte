@@ -25,3 +25,13 @@ dist-ssr
 
 # Data
 public/data/sites.geojson
+public/data/stations.geojson
+public/data/fraicheur.json
+
+# Visual tests
+artifacts/
+test-results/
+playwright-report/
+
+# Python
+__pycache__/
