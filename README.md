@@ -87,7 +87,7 @@ Pour utiliser un Chromium déjà installé :
 PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/chemin/vers/chrome npm run test:e2e
 ```
 
-Les huit scénarios couvrent les filtres, les conversions, les favoris après rechargement, l’absence différenciée des grandeurs, la recherche de station, le geste du bottom sheet, l’affichage à 320 px et deux scans axe-core desktop/mobile. Les réponses Hub’Eau sont simulées dans les tests fonctionnels pour les rendre reproductibles. Les contrastes que axe ne peut pas déterminer sur les surfaces translucides ou la carte doivent rester vérifiés visuellement.
+Les neuf scénarios couvrent les filtres, la correspondance des couleurs de la légende, les conversions, les favoris après rechargement, l’absence différenciée des grandeurs, la recherche de station, le geste du bottom sheet, les crédits à 320 px et deux scans axe-core desktop/mobile. Les réponses Hub’Eau sont simulées dans les tests fonctionnels pour les rendre reproductibles. Les contrastes que axe ne peut pas déterminer sur les surfaces translucides ou la carte doivent rester vérifiés visuellement.
 
 ## Documentation
 

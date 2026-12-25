@@ -26,7 +26,8 @@ Le rendu a été vérifié à 1440 × 1000, 390 × 844 et 320 × 740. [Voir auss
 | Brume | `#EDF3F5` | Fond, surfaces en verre discret |
 | Papier | `#F7FAFA` | Cartes et contenus |
 | Ambre | `#D9A441` | Accent décoratif de la palette |
-| Ambre indicateur | `#A86F14` | Observations anciennes sur la carte et les pastilles |
+| Ambre indicateur | `#A86F14` | Observations de 24 h à 7 j sur la carte et dans la légende |
+| Brun ancien | `#876A43` | Observations de plus de 7 j sur la carte et dans la légende |
 | Ambre encre | `#76500A` | Texte associé aux alertes anciennes |
 | Gris indicateur | `#64808C` | Sites hors extrait |
 | Alerte | `#9B3434` | Erreurs de récupération |
@@ -92,7 +93,7 @@ Le verre reste discret : fond à 92 % d’opacité, flou de 10 px et saturation 
 | Moins de 6 h | Point aqua encre |
 | De 6 à 24 h | Point bleu sillage |
 | De 24 h à 7 j | Point ambre indicateur |
-| Plus de 7 j | Point ambre grisé |
+| Plus de 7 j | Point brun ancien |
 | Hors extrait | Point gris bleuté, réduit à 72 % du rayon |
 | Site sélectionné | Halo aqua, centre clair et anneau encre |
 

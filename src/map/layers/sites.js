@@ -1,4 +1,4 @@
-const COLORS = {
+export const COLORS = {
   'very-recent': '#167F92',
   recent: '#14567A',
   old: '#A86F14',

@@ -19,6 +19,7 @@
   --white: #FFFFFF;
   --amber: #D9A441;
   --amber-marker: #A86F14;
+  --ancient-marker: #876A43;
   --amber-ink: #76500A;
   --danger: #9B3434;
   --line: rgba(10, 34, 51, 0.13);
@@ -229,10 +230,14 @@ a {
   box-shadow: 0 0 0 3px rgba(20, 86, 122, 0.13);
 }
 
-.status-dot--old,
-.status-dot--ancient {
+.status-dot--old {
   background: var(--amber-marker);
   box-shadow: 0 0 0 3px rgba(168, 111, 20, 0.16);
+}
+
+.status-dot--ancient {
+  background: var(--ancient-marker);
+  box-shadow: 0 0 0 3px rgba(135, 106, 67, 0.16);
 }
 
 .skeleton {

@@ -1,7 +1,13 @@
 import { expect, test } from '@playwright/test';
+import { COLORS } from '../src/map/layers/sites.js';
 
 const SITE_CODE = 'J7054010';
 const STATION_CODE = 'J705401001';
+
+function cssColor(hex) {
+  const channels = hex.slice(1).match(/.{2}/g).map((channel) => parseInt(channel, 16));
+  return `rgb(${channels.join(', ')})`;
+}
 
 function observation(grandeur, value, minutesAgo = 0) {
   return {
@@ -68,6 +74,15 @@ function monitorErrors(page) {
   page.on('pageerror', (error) => errors.push(error.message));
   return errors;
 }
+
+test('utilise dans la légende les couleurs de fraîcheur de la carte', async ({ page }) => {
+  await page.goto('/');
+  await waitForSites(page);
+
+  for (const [status, color] of Object.entries(COLORS)) {
+    await expect(page.locator(`.status-dot--${status}`)).toHaveCSS('background-color', cssColor(color));
+  }
+});
 
 test('charge le référentiel et applique un filtre de fraîcheur', async ({ page }) => {
   const errors = monitorErrors(page);
