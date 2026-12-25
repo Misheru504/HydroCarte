@@ -93,10 +93,15 @@ Les huit scénarios couvrent les filtres, les conversions, les favoris après re
 
 - [Cahier des charges](docs/CDC.md)
 - [Design system et charte graphique](docs/design-system.md)
+- [Attributions, crédits et licences](docs/attributions.md)
 - [Captures d’écran](docs/screenshots/)
 
 ## Périmètre et évolutions
 
 La sélection de cours d’eau complets et de leurs branches relève de la phase 3 du CDC et n’est pas incluse dans ce chantier. Les températures, la qualité de l’eau, les nappes, les comptes utilisateurs et la bibliothèque pédagogique complète restent hors du MVP.
 
-Projet indépendant et personnel. Les données Hub’Eau, OpenFreeMap et OpenStreetMap restent soumises à leurs licences et conditions respectives.
+## Licence et crédits
+
+Le code original est publié sous [licence MIT](LICENSE), © 2026 Michel-Ange GRISOLIERE. Les données, fonds cartographiques, polices et dépendances restent soumis à leurs licences respectives : voir [Attributions, crédits et licences](docs/attributions.md).
+
+Projet indépendant et personnel, fait par [Misheru](https://github.com/Misheru504).
