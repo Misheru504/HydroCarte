@@ -205,9 +205,16 @@ test.describe('petit mobile', () => {
     await expect(page.locator('.topbar__info')).not.toBeVisible();
     await page.locator('.legend__header').click();
     await page.getByRole('button', { name: 'À propos des sources et de la légende' }).click();
-    await expect(page.getByRole('dialog')).toContainText('L’eau, en toute transparence');
-    await expect(page.getByRole('dialog')).toContainText('Hub’Eau');
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toContainText('L’eau, en toute transparence');
+    await expect(dialog).toContainText('Service Central Vigicrues');
+    await expect(dialog).toContainText('© contributeurs OpenStreetMap');
+    await expect(page.locator('.info-snapshot')).toContainText('Extrait généré le');
+    await expect(page.getByRole('link', { name: /Licence Ouverte 2\.0/ })).toHaveAttribute('href', 'https://github.com/etalab/licence-ouverte/blob/master/LO.md');
     await expect(page.getByRole('link', { name: 'Dépôt GitHub' })).toHaveAttribute('href', 'https://github.com/Misheru504/HydroCarte');
+    await expect(page.getByRole('link', { name: 'Misheru', exact: true })).toHaveAttribute('href', 'https://github.com/Misheru504');
+    await expect(page.locator('.info-author + .info-license')).toContainText('Code sous licence MIT');
+    await expect(page.locator('.maplibregl-ctrl-attrib')).toContainText('OpenStreetMap');
     expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
     expect(errors).toEqual([]);
   });

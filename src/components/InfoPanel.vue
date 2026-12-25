@@ -20,16 +20,19 @@ const emit = defineEmits(['close']);
 
     <section class="info-section">
       <h3><AppIcon name="book" :size="19" /> D’où viennent les données ?</h3>
-      <p>Les sites, stations et observations proviennent de l’API Hydrométrie de <strong>Hub’Eau / Eaufrance</strong>. Le référentiel chargé contient {{ siteCount.toLocaleString('fr-FR') }} sites <template v-if="stationCount">et {{ stationCount.toLocaleString('fr-FR') }} stations</template> dans le périmètre métropolitain.<template v-if="!stationCount"> Les stations sont chargées à la demande lors de la recherche.</template></p>
+      <p>Source : <strong>Hub’Eau / Eaufrance</strong> — données issues de PHyC, opérée par le <strong>Service Central Vigicrues (SCV, ex-SCHAPI)</strong>, et produites par les DREAL et les autres producteurs du réseau hydrométrique. Le référentiel chargé contient {{ siteCount.toLocaleString('fr-FR') }} sites <template v-if="stationCount">et {{ stationCount.toLocaleString('fr-FR') }} stations</template> dans le périmètre métropolitain.<template v-if="!stationCount"> Les stations sont chargées à la demande lors de la recherche.</template></p>
       <div class="info-links">
         <a href="https://hubeau.eaufrance.fr/page/api-hydrometrie" target="_blank" rel="noopener noreferrer">
           Documentation Hub’Eau <AppIcon name="external" :size="15" />
+        </a>
+        <a href="https://github.com/etalab/licence-ouverte/blob/master/LO.md" target="_blank" rel="noopener noreferrer">
+          Licence Ouverte 2.0 <AppIcon name="external" :size="15" />
         </a>
         <a href="https://github.com/Misheru504/HydroCarte" target="_blank" rel="noopener noreferrer">
           <AppIcon name="github" :size="15" /> Dépôt GitHub
         </a>
       </div>
-      <p>Le fond cartographique est fourni par <strong>OpenFreeMap</strong>, à partir de données <strong>OpenStreetMap</strong>.</p>
+      <p>Fond de carte : <a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> · <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener noreferrer">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© contributeurs OpenStreetMap</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">ODbL</a>). Attribution également affichée sur la carte.</p>
     </section>
 
     <section class="info-section">
@@ -44,8 +47,8 @@ const emit = defineEmits(['close']);
     <section class="info-section">
       <h3><AppIcon name="clock" :size="19" /> Que signifient les couleurs ?</h3>
       <p>Elles décrivent uniquement l’ancienneté de la dernière transmission présente dans un extrait des dernières observations Hub’Eau. Elles ne qualifient ni la saison hydrologique, ni la sécheresse, ni la qualité de l’eau.</p>
-      <p v-if="meta?.observationWindow?.newest" class="info-snapshot">
-        Extrait actuel : {{ meta.siteCount?.toLocaleString('fr-FR') }} sites détectés, observations jusqu’au {{ formatDateTime(meta.observationWindow.newest) }}.
+      <p v-if="meta?.generatedAt && meta?.observationWindow?.newest" class="info-snapshot">
+        Extrait généré le {{ formatDateTime(meta.generatedAt) }} : {{ meta.siteCount?.toLocaleString('fr-FR') }} sites détectés, observations jusqu’au {{ formatDateTime(meta.observationWindow.newest) }}.
       </p>
       <p><strong>Limite importante :</strong> l’extrait est partiel. Un site « non détecté » peut être inactif, plus ancien, ou simplement absent de la fenêtre de publication chargée. Ouvrez sa fiche pour interroger directement son historique.</p>
     </section>
@@ -55,7 +58,8 @@ const emit = defineEmits(['close']);
       <p>Aucun compte n’est nécessaire. Les favoris sont enregistrés dans le stockage local de ce navigateur. Hydro’Carte n’intègre ni publicité ni traceur.</p>
     </section>
 
-    <p class="info-license">Projet indépendant et open source · Données et fonds soumis à leurs licences respectives.</p>
+    <p class="info-author">Fait par <a href="https://github.com/Misheru504" target="_blank" rel="noopener noreferrer">Misheru</a></p>
+    <p class="info-license">Projet indépendant et open source · Code sous licence MIT · Données et fonds soumis à leurs licences respectives.</p>
   </AppModal>
 </template>
 
@@ -112,6 +116,13 @@ const emit = defineEmits(['close']);
   margin: 6px 0;
 }
 
+.info-section p a {
+  color: var(--action);
+  font-weight: 600;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+
 .info-section ul {
   margin: 0;
   padding-left: 18px;
@@ -127,7 +138,7 @@ const emit = defineEmits(['close']);
   gap: 0 16px;
 }
 
-.info-section a {
+.info-links a {
   display: inline-flex;
   align-items: center;
   gap: 5px;
@@ -142,8 +153,21 @@ const emit = defineEmits(['close']);
   background: rgba(46, 175, 193, 0.07);
 }
 
-.info-license {
+.info-author {
   margin: 14px 0 0;
+  color: var(--ink-soft);
+  font-size: 11px;
+  text-align: center;
+}
+
+.info-author a {
+  color: var(--action);
+  font-weight: 700;
+  text-underline-offset: 2px;
+}
+
+.info-license {
+  margin: 4px 0 0;
   color: var(--muted);
   font-size: 10px;
   line-height: 1.45;
@@ -151,7 +175,7 @@ const emit = defineEmits(['close']);
 }
 
 @media (max-width: 767px) {
-  .info-section a {
+  .info-links a {
     min-height: 44px;
   }
 }
