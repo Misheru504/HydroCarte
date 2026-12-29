@@ -53,12 +53,12 @@ const emit = defineEmits(['select', 'activate', 'reset', 'open-favorites', 'open
         </button>
         <button
           class="topbar__action topbar__info"
-          aria-label="À propos, sources et méthode"
-          title="À propos et sources"
+          aria-label="Ouvrir À propos"
+          title="À propos"
           @click="emit('open-info')"
         >
           <AppIcon name="info" :size="20" />
-          <span class="topbar__action-label">Sources</span>
+          <span class="topbar__action-label">À propos</span>
         </button>
       </nav>
     </div>
