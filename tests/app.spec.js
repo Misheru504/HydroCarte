@@ -84,6 +84,38 @@ test('utilise dans la légende les couleurs de fraîcheur de la carte', async ({
   }
 });
 
+test('ouvre À propos puis Contact avec des liens e-mail préremplis', async ({ page }) => {
+  const errors = monitorErrors(page);
+  await page.goto('/');
+  await waitForSites(page);
+
+  const aboutButton = page.getByRole('button', { name: 'Ouvrir À propos', exact: true });
+  await expect(aboutButton).toBeVisible();
+  await expect(aboutButton).toContainText('À propos');
+  await aboutButton.click();
+  await expect(page.getByRole('dialog')).toContainText('L’eau, en toute transparence');
+
+  await page.getByRole('button', { name: /Contact & suggestions/ }).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toContainText('Contact & suggestions');
+  await expect(dialog).toContainText('projet indépendant et personnel');
+
+  const expectedLinks = [
+    ['Poser une question', 'Question au sujet d’Hydro’Carte'],
+    ['Proposer une amélioration', 'Suggestion pour Hydro’Carte'],
+    ['Signaler un problème', 'Problème signalé sur Hydro’Carte'],
+  ];
+  for (const [label, subject] of expectedLinks) {
+    const link = page.getByRole('link', { name: new RegExp(label) });
+    await expect(link).toHaveAttribute('href', /^mailto:contact@hydrocarte\.fr\?subject=/);
+    expect(decodeURIComponent(await link.getAttribute('href'))).toContain(subject);
+  }
+
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toContainText('L’eau, en toute transparence');
+  expect(errors).toEqual([]);
+});
+
 test('charge le référentiel et applique un filtre de fraîcheur', async ({ page }) => {
   const errors = monitorErrors(page);
   await page.goto('/');
@@ -212,7 +244,7 @@ test.describe('mobile', () => {
 test.describe('petit mobile', () => {
   test.use({ viewport: { width: 320, height: 740 }, hasTouch: true, isMobile: true });
 
-  test('garde les sources accessibles sans débordement à 320 px', async ({ page }) => {
+  test('garde À propos et Contact accessibles sans débordement à 320 px', async ({ page }) => {
     const errors = monitorErrors(page);
     await page.goto('/');
     await waitForSites(page);
@@ -230,6 +262,10 @@ test.describe('petit mobile', () => {
     await expect(page.getByRole('link', { name: 'Misheru', exact: true })).toHaveAttribute('href', 'https://github.com/Misheru504');
     await expect(page.locator('.info-author + .info-license')).toContainText('Code sous licence MIT');
     await expect(page.locator('.maplibregl-ctrl-attrib')).toContainText('OpenStreetMap');
+
+    await page.getByRole('button', { name: /Contact & suggestions/ }).click();
+    await expect(page.getByRole('dialog')).toContainText('Contact & suggestions');
+    await expect(page.getByRole('link', { name: /Signaler un problème/ })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
     expect(errors).toEqual([]);
   });

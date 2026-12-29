@@ -27,6 +27,13 @@ test('accessibilité desktop de l’accueil et des filtres', async ({ page }) =>
   await expectNoViolations(page);
 });
 
+test('accessibilité du panel Contact', async ({ page }) => {
+  await waitForSites(page);
+  await page.getByRole('button', { name: 'Ouvrir À propos', exact: true }).click();
+  await page.getByRole('button', { name: /Contact & suggestions/ }).click();
+  await expectNoViolations(page);
+});
+
 test.describe('accessibilité mobile', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
