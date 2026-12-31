@@ -3,6 +3,7 @@ import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import FavoritesPanel from '/src/components/FavoritesPanel.vue';
 import FilterPanel from '/src/components/FilterPanel.vue';
 import InfoPanel from '/src/components/InfoPanel.vue';
+import ContactPanel from '/src/components/ContactPanel.vue';
 import LegendCard from '/src/components/LegendCard.vue';
 import MapStatus from '/src/components/MapStatus.vue';
 import MapView from '/src/components/MapView.vue';
@@ -230,6 +231,12 @@ onUnmounted(() => {
       :site-count="rawSites.length"
       :station-count="stations.length"
       @close="activePanel = null"
+      @open-contact="activePanel = 'contact'"
+    />
+
+    <ContactPanel
+      v-if="activePanel === 'contact'"
+      @close="activePanel = 'info'"
     />
 
     <Transition name="toast">

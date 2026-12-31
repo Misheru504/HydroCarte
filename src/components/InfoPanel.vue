@@ -8,11 +8,26 @@ defineProps({
   siteCount: { type: Number, default: 0 },
   stationCount: { type: Number, default: 0 },
 });
-const emit = defineEmits(['close']);
+const emit = defineEmits(['close', 'open-contact']);
 </script>
 
 <template>
   <AppModal title="L’eau, en toute transparence" subtitle="Le projet, les sources et les limites de lecture" wide @close="emit('close')">
+    <button
+      class="info-contact-card"
+      type="button"
+      aria-label="Ouvrir Contact & suggestions"
+      @click="emit('open-contact')"
+    >
+      <span class="info-contact-card__icon"><AppIcon name="mail" :size="24" /></span>
+      <span class="info-contact-card__content">
+        <strong>Contact & suggestions</strong>
+        <span>Une question, une idée ou un problème ?</span>
+        <small>Écrivez directement au porteur du projet.</small>
+      </span>
+      <span class="info-contact-card__action">Écrire un message</span>
+    </button>
+
     <div class="info-intro">
       <AppIcon name="waves" :size="30" />
       <p>Hydro’Carte est une porte d’entrée indépendante vers les données hydrologiques publiques. L’objectif : rendre leur exploration plus simple, sans remplacer les outils scientifiques des producteurs.</p>
@@ -83,6 +98,79 @@ const emit = defineEmits(['close']);
   color: var(--ink-soft);
   font-size: 12px;
   line-height: 1.5;
+}
+
+.info-contact-card {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 16px;
+  border: 1px solid var(--action);
+  border-radius: var(--radius-medium);
+  color: var(--white);
+  background: var(--action);
+  box-shadow: var(--shadow-float);
+  text-align: left;
+}
+
+.info-contact-card:hover {
+  border-color: var(--action-hover);
+  background: var(--action-hover);
+}
+
+.info-contact-card:focus-visible {
+  outline-color: var(--aqua);
+}
+
+.info-contact-card__icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.info-contact-card__content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.info-contact-card__content strong {
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.info-contact-card__content > span,
+.info-contact-card__content small {
+  color: var(--mist);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.info-contact-card__content small {
+  font-size: 11px;
+}
+
+.info-contact-card__action {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 10px;
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .info-section {
@@ -175,6 +263,23 @@ const emit = defineEmits(['close']);
 }
 
 @media (max-width: 767px) {
+  .info-contact-card {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .info-contact-card__icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .info-contact-card__action {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 44px;
+  }
+
   .info-links a {
     min-height: 44px;
   }
