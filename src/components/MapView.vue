@@ -15,8 +15,9 @@ import AppIcon from '/src/components/AppIcon.vue';
 const props = defineProps({
   sites: { type: Array, default: () => [] },
   hasSelectedSite: { type: Boolean, default: false },
+  filterActive: { type: Boolean, default: false },
 });
-const emit = defineEmits(['notify']);
+const emit = defineEmits(['notify', 'open-filters']);
 
 const { site, selectSite } = useSelectedSite();
 const mapContainer = ref(null);
@@ -237,6 +238,16 @@ onUnmounted(() => {
       >
         <AppIcon name="locate" />
       </button>
+      <button
+        class="icon-button icon-button--bordered surface map-controls__filter"
+        :class="{ 'is-active': filterActive }"
+        :aria-label="filterActive ? 'Filtrer les sites, filtre actif' : 'Filtrer les sites'"
+        :title="filterActive ? 'Filtrer les sites — filtre actif' : 'Filtrer les sites'"
+        @click="emit('open-filters')"
+      >
+        <AppIcon name="filter" />
+        <span v-if="filterActive" class="map-controls__filter-dot" aria-hidden="true" />
+      </button>
     </div>
   </section>
 </template>
@@ -326,6 +337,24 @@ onUnmounted(() => {
   border-radius: 14px;
 }
 
+.map-controls__filter {
+  position: relative;
+  display: none;
+  border-radius: 14px;
+}
+
+.map-controls__filter-dot {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--surface-solid);
+  border-radius: 50%;
+  background: var(--aqua-ink);
+  pointer-events: none;
+}
+
 :global(.user-location) {
   width: 22px;
   height: 22px;
@@ -357,6 +386,10 @@ onUnmounted(() => {
     width: 46px;
     height: 46px;
     flex-basis: 46px;
+  }
+
+  .map-controls__filter {
+    display: inline-flex;
   }
 }
 </style>

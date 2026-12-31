@@ -57,7 +57,7 @@ Le verre reste discret : fond à 92 % d’opacité, flou de 10 px et saturation 
 
 - Carte plein écran.
 - Barre flottante avec marge de 16 px.
-- Recherche centrale, filtres, favoris et sources.
+- Recherche centrale, filtres, favoris et À propos.
 - Fiche latérale de 360 px maximum, indépendante de la carte.
 - Légende et échelle sans masquer les mesures.
 
@@ -66,24 +66,28 @@ Le verre reste discret : fond à 92 % d’opacité, flou de 10 px et saturation 
 - Cadrage initial calculé avec `fitBounds` sur la France métropolitaine et la Corse, avec marges pour les contrôles.
 - Recherche plein écran à la demande.
 - Commandes principales d’au moins 44 px.
+- Filtres accessibles sous le bouton de géolocalisation dans les contrôles de la carte.
 - Fiche en bottom sheet : aperçu de 218 px, extension par clic ou geste vertical.
 - Contenu hors écran rendu inerte lorsqu’il est replié pour éviter les focus invisibles.
 - Légende repliable et attribution cartographique compacte.
 - Prise en charge de `dvh` et des zones sûres `safe-area-inset`.
 
-À 320 px, le nom de marque et l’action Sources de la barre sont compactés ; les sources restent accessibles depuis la légende.
+À 320 px, le nom de marque est compacté ; l’action À propos reste visible sous forme d’icône dans la barre, avec un accès complémentaire depuis la légende.
+
+Une pastille discrète signale les nouveautés non lues sur À propos et sur l’accès Nouveautés. Elle disparaît à l’ouverture du panel et la consultation est mémorisée localement, sans compte.
 
 ## Composants
 
 - `AppIcon` : icônes SVG internalisées, sans police d’icônes externe.
 - `AppLogo` : goutte et méandre, déclinaison compacte.
 - `TopBar` et `SearchBox` : recherche combobox accessible au clavier ; les stations sont chargées à la première interaction.
-- `MapView` : carte MapLibre, zoom, géolocalisation et attribution.
+- `MapView` : carte MapLibre, zoom, géolocalisation, filtres mobiles et attribution.
 - `SiteSidebar` : en-tête, mesures, disponibilité, stations, repères et sources.
 - `MeasurementCard` : valeur, unité, date, fraîcheur, sparklines SVG et aide contextuelle.
 - `LegendCard` et `FilterPanel` : sémiologie et filtrage de la fraîcheur.
 - `FavoritesPanel` : favoris locaux consultables et supprimables.
-- `InfoPanel` : projet, sources, conversions, limites de lecture et lien vers le dépôt GitHub.
+- `InfoPanel` : projet, contact, nouveautés, sources, conversions et limites de lecture.
+- `NewsPanel` : entrées datées, cinq nouveautés récentes au maximum et lien vers Contact.
 - `AppModal` : focus piégé, fermeture Échap et restitution du focus.
 
 ## Sémiologie cartographique
