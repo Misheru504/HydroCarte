@@ -633,11 +633,38 @@ La première version est considérée comme fonctionnellement aboutie lorsque :
 
 ---
 
-# 10. Évolutions fonctionnelles
+# 10. Feuille de route et actions à court terme
+
+## 10.1. Actions à court terme
+
+Les actions suivantes préparent la consolidation du projet, sa présentation aux acteurs locaux et l’identification de moyens adaptés à son développement. Elles ne préjugent pas de l’aboutissement des partenariats ni de la disponibilité effective des outils ou licences mentionnés.
+
+### Contact et présentation du projet
+
+- La boîte **contact@hydrocarte.fr** est opérationnelle et le panel « Contact & suggestions » est accessible depuis « À propos » ; conserver des vérifications régulières de l’envoi, de la réception et de la réponse.
+- La rubrique Contact précise l’identité du porteur du projet, son caractère indépendant et personnel, les modalités de réponse et le traitement des messages reçus.
+- Préparer un court dossier de présentation à destination des acteurs locaux : utilité du projet, données utilisées, fonctionnement, limites, dimension open source, besoins de soutien et coordonnées de contact.
+
+### Soutiens et ancrage territorial
+
+- Formaliser le soutien non financier apporté par le référent de la base nautique : nature exacte du soutien, périmètre des actions et autorisation d’utiliser son nom, celui de la structure et leurs éventuels logos.
+- Créer sur la page de présentation une bannière ou une rubrique **« Ils soutiennent Hydro’Carte »** regroupant les acteurs qui ont explicitement accepté d’y apparaître.
+- Associer à chaque nom ou logo une description factuelle du soutien apporté, comme du conseil, une mise en relation, un apport de contenu ou un soutien technique.
+- Conserver une trace des autorisations d’utilisation des noms et logos et respecter les chartes graphiques des organisations concernées.
+- Distinguer clairement soutien, parrainage, partenariat et validation institutionnelle : l’affichage d’un logo ne doit pas laisser penser que l’acteur certifie les données, cautionne toutes les interprétations ou s’engage financièrement.
+- Solliciter, notamment par l’intermédiaire du référent de la base nautique, des échanges avec la mairie, les pompiers, les syndicats de loueurs et les autres acteurs locaux pertinents afin de présenter le projet, de recueillir leurs besoins et d’identifier d’éventuelles collaborations.
+- Présenter la version actuelle comme un outil d’exploration et de vulgarisation. Toute utilisation opérationnelle pour les secours, la sécurité ou la navigation nécessiterait un cadrage spécifique et ne doit pas être suggérée à ce stade.
+
+### Compétences et outils SIG
+
+- Utiliser le projet comme support de développement des compétences du porteur en cartographie, SIG et gestion de données géographiques.
+- Identifier les dispositifs permettant d’accéder à des outils ou licences SIG pour un projet indépendant, open source, éducatif ou d’intérêt général, et vérifier leurs conditions d’éligibilité avant toute démarche.
+
+## 10.2. Évolutions fonctionnelles
 
 Les évolutions sont organisées en phases afin de préserver la cohérence du produit.
 
-## Phase 1 — Socle hydrométrique
+### Phase 1 — Socle hydrométrique
 
 **Objectif :** disposer d'un outil complet de consultation des données hydrométriques.
 
@@ -650,7 +677,7 @@ Fonctionnalités :
 - Graphiques historiques.
 - Recherche et favoris.
 
-## Phase 2 — Infrastructure de données Hydro'Carte
+### Phase 2 — Infrastructure de données Hydro'Carte
 
 **Objectif :** développer une infrastructure spécialisée permettant de centraliser et de valoriser les informations nécessaires à l'application.
 
@@ -665,7 +692,7 @@ Perspectives :
 
 PostgreSQL et PostGIS sont envisagés.
 
-## Phase 3 — Hydrographie avancée
+### Phase 3 — Hydrographie avancée
 
 **Objectif :** enrichir la représentation géographique des cours d'eau.
 
@@ -679,7 +706,7 @@ Fonctionnalités possibles :
 
 La BD TOPAGE constitue une source de référence envisagée.
 
-## Phase 4 — Température des cours d'eau
+### Phase 4 — Température des cours d'eau
 
 **Objectif :** permettre la consultation des températures mesurées sur les réseaux disponibles.
 
@@ -691,7 +718,7 @@ Fonctionnalités :
 - Graphiques temporels.
 - Informations sur les réseaux de mesure.
 
-## Phase 5 — Qualité des eaux superficielles
+### Phase 5 — Qualité des eaux superficielles
 
 **Objectif :** rendre accessibles les données d'analyse de la qualité des cours d'eau.
 
@@ -706,7 +733,7 @@ Informations envisagées :
 
 La qualité de l'eau ne doit pas être réduite à un indicateur unique sans méthode scientifique clairement documentée.
 
-## Phase 6 — Nappes phréatiques
+### Phase 6 — Nappes phréatiques
 
 **Objectif :** étendre Hydro'Carte à la surveillance des eaux souterraines.
 
@@ -719,7 +746,7 @@ Fonctionnalités :
 - Informations sur la recharge des nappes.
 - Relations entre eaux souterraines et eaux superficielles.
 
-## Phase 7 — Bibliothèque pédagogique
+### Phase 7 — Bibliothèque pédagogique
 
 **Objectif :** développer un espace de vulgarisation et de sensibilisation.
 
@@ -745,7 +772,7 @@ Les contenus doivent s'appuyer prioritairement sur des sources scientifiques et 
 
 Cette bibliothèque doit présenter des articles accessibles, illustrés et structurés.
 
-## Phase 8 — Fonctionnalités avancées
+### Phase 8 — Fonctionnalités avancées
 
 Perspectives supplémentaires :
 
@@ -753,12 +780,26 @@ Perspectives supplémentaires :
 - Statistiques territoriales.
 - Indicateurs historiques.
 - Favoris enrichis.
-- Partage de fiches par URL.
+- Fiches partageables par URL et accès par QR code.
 - Alertes personnalisées.
 - Export de données.
 - API publique.
 - Application web progressive (PWA).
 - Application mobile.
+
+#### Fiches partageables
+
+- Chaque site et chaque station doit disposer d’une URL stable et partageable ouvrant directement sa fiche et la localisant sur la carte, sans nécessiter de création de compte.
+- L’ouverture d’un lien doit fonctionner sur ordinateur et sur mobile, notamment lorsque l’URL est encodée dans un QR code. La génération et l’impression des QR codes peuvent être réalisées par les acteurs qui souhaitent relayer une fiche et ne constituent pas une obligation pour le socle applicatif.
+- La fiche partagée doit présenter le type et le nom de l’entité, le cours d’eau lorsqu’il est connu, les mesures disponibles, leurs dates en UTC, leurs unités, leur fraîcheur, leur source et les limites de couverture.
+- Les disponibilités et les dates des grandeurs H et Q doivent rester indépendantes. Une donnée absente ou une couverture partielle doit être explicitement signalée, sans valeur fictive ni interprétation opérationnelle.
+- Un identifiant inconnu, une fiche supprimée ou une source indisponible doit produire un message compréhensible et proposer, lorsque cela est possible, un accès à la recherche.
+- Les URL de fiches ne doivent contenir aucune donnée personnelle. Un acteur local pourra relayer une fiche au moyen d’un QR code sur ses supports de communication, sans que ce relais vaille certification des données ou remplacement des obligations d’affichage qui lui sont applicables.
+
+#### Zones inondables
+
+- À terme, cartographier des zones inondables à partir de sources officielles à identifier, en indiquant leur producteur, leur date de référence et leurs limites de couverture.
+- Ces informations sont destinées à l’exploration et à la sensibilisation : elles ne constituent ni une prévision, ni une alerte, ni une validation opérationnelle de la sécurité des personnes ou des biens.
 
 Ces évolutions seront évaluées selon leur intérêt réel pour les utilisateurs.
 
@@ -772,7 +813,7 @@ Hydro'Carte est conçu comme un projet open source.
 
 Le code source doit être publiquement accessible et documenté.
 
-La licence MIT est envisagée pour le code, sous réserve de vérification de sa compatibilité avec les dépendances et ressources utilisées.
+Le code original est publié sous licence MIT. Les données, fonds cartographiques, polices et dépendances restent soumis à leurs licences respectives, documentées dans `docs/attributions.md`.
 
 ## 11.2. Protection des données
 
