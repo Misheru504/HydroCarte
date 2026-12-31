@@ -7,8 +7,9 @@ defineProps({
   meta: { type: Object, default: null },
   siteCount: { type: Number, default: 0 },
   stationCount: { type: Number, default: 0 },
+  hasUnreadNews: { type: Boolean, default: false },
 });
-const emit = defineEmits(['close', 'open-contact']);
+const emit = defineEmits(['close', 'open-contact', 'open-news']);
 </script>
 
 <template>
@@ -26,6 +27,25 @@ const emit = defineEmits(['close', 'open-contact']);
         <small>Écrivez directement au porteur du projet.</small>
       </span>
       <span class="info-contact-card__action">Écrire un message</span>
+    </button>
+
+    <span v-if="hasUnreadNews" id="info-news-status" class="sr-only">Nouveautés non lues</span>
+    <button
+      class="info-news-button"
+      type="button"
+      aria-label="Ouvrir les Nouveautés"
+      :aria-describedby="hasUnreadNews ? 'info-news-status' : undefined"
+      @click="emit('open-news')"
+    >
+      <AppIcon name="clock" :size="20" />
+      <span class="info-news-button__content">
+        <span class="info-news-button__title">
+          <strong>Nouveautés</strong>
+          <span v-if="hasUnreadNews" class="info-news-button__dot" aria-hidden="true" />
+        </span>
+        <small>Découvrir les dernières évolutions</small>
+      </span>
+      <span class="info-news-button__action">Voir</span>
     </button>
 
     <div class="info-intro">
@@ -168,6 +188,66 @@ const emit = defineEmits(['close', 'open-contact']);
   border: 1px solid rgba(255, 255, 255, 0.65);
   border-radius: 10px;
   color: var(--white);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.info-news-button {
+  width: 100%;
+  min-height: 60px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-medium);
+  color: var(--action);
+  background: rgba(255, 255, 255, 0.56);
+  text-align: left;
+}
+
+.info-news-button:hover {
+  border-color: var(--action);
+  background: rgba(46, 175, 193, 0.08);
+}
+
+.info-news-button__content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.info-news-button__title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.info-news-button__dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: var(--aqua-ink);
+  box-shadow: 0 0 0 2px rgba(22, 127, 146, 0.12);
+}
+
+.info-news-button__content strong {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.info-news-button__content small {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.info-news-button__action {
   font-size: 12px;
   font-weight: 700;
   white-space: nowrap;

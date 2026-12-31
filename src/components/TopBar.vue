@@ -9,6 +9,7 @@ defineProps({
   loading: { type: Boolean, default: false },
   favoriteCount: { type: Number, default: 0 },
   filterActive: { type: Boolean, default: false },
+  hasUnreadNews: { type: Boolean, default: false },
 });
 const emit = defineEmits(['select', 'activate', 'reset', 'open-favorites', 'open-filters', 'open-info']);
 </script>
@@ -54,12 +55,15 @@ const emit = defineEmits(['select', 'activate', 'reset', 'open-favorites', 'open
         <button
           class="topbar__action topbar__info"
           aria-label="Ouvrir À propos"
+          :aria-describedby="hasUnreadNews ? 'topbar-news-status' : undefined"
           title="À propos"
           @click="emit('open-info')"
         >
           <AppIcon name="info" :size="20" />
           <span class="topbar__action-label">À propos</span>
+          <span v-if="hasUnreadNews" class="topbar__news-dot" aria-hidden="true" />
         </button>
+        <span v-if="hasUnreadNews" id="topbar-news-status" class="sr-only">Nouveautés non lues</span>
       </nav>
     </div>
   </header>
@@ -141,6 +145,18 @@ const emit = defineEmits(['select', 'activate', 'reset', 'open-favorites', 'open
   background: var(--aqua-ink);
 }
 
+.topbar__news-dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--surface-solid);
+  border-radius: 50%;
+  background: var(--aqua-ink);
+  pointer-events: none;
+}
+
 .topbar__badge {
   position: absolute;
   top: 1px;
@@ -213,7 +229,7 @@ const emit = defineEmits(['select', 'activate', 'reset', 'open-favorites', 'open
   }
 
   .topbar__info {
-    display: none;
+    display: inline-flex;
   }
 }
 </style>

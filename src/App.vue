@@ -1,9 +1,10 @@
 <script setup>
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import FavoritesPanel from '/src/components/FavoritesPanel.vue';
 import FilterPanel from '/src/components/FilterPanel.vue';
 import InfoPanel from '/src/components/InfoPanel.vue';
 import ContactPanel from '/src/components/ContactPanel.vue';
+import NewsPanel from '/src/components/NewsPanel.vue';
 import LegendCard from '/src/components/LegendCard.vue';
 import MapStatus from '/src/components/MapStatus.vue';
 import MapView from '/src/components/MapView.vue';
@@ -13,15 +14,18 @@ import AppIcon from '/src/components/AppIcon.vue';
 import { useFavorites } from '/src/composables/useFavorites';
 import { useSelectedSite } from '/src/composables/useSelectedSite';
 import { useSites } from '/src/composables/useSites';
+import { useUnreadNews } from '/src/composables/useUnreadNews';
 import { getFreshness } from '/src/utils/format';
 
 const mapView = ref(null);
 const activeFilter = ref('all');
 const activePanel = ref(null);
+const contactReturnPanel = ref('info');
 const toast = ref('');
 const now = ref(Date.now());
 let toastTimer = null;
 let clockTimer = null;
+let infoFocusTarget = null;
 
 const {
   sites: rawSites,
@@ -38,6 +42,7 @@ const {
 } = useSites();
 const { site, selectSite, clearSite } = useSelectedSite();
 const { favorites, removeFavorite } = useFavorites();
+const { hasUnreadNews, markNewsAsRead } = useUnreadNews();
 
 const decoratedSites = computed(() => rawSites.value.map((item) => {
   const entry = freshness.value[item.code_site];
@@ -102,6 +107,49 @@ async function ensureStations() {
   }
 }
 
+function canReceiveFocus(element) {
+  return element instanceof HTMLElement
+    && element !== document.body
+    && element.isConnected
+    && element.getClientRects().length > 0
+    && typeof element.focus === 'function';
+}
+
+function openInfo() {
+  if (!activePanel.value && canReceiveFocus(document.activeElement)) {
+    infoFocusTarget = document.activeElement;
+  }
+  activePanel.value = 'info';
+}
+
+function closeInfo() {
+  activePanel.value = null;
+  nextTick(() => {
+    const topbarTrigger = document.querySelector('.topbar__info');
+    const legendTrigger = document.querySelector('.legend__header');
+    let target = infoFocusTarget;
+    if (!canReceiveFocus(target)) {
+      target = canReceiveFocus(topbarTrigger) ? topbarTrigger : legendTrigger;
+    }
+    target?.focus?.();
+    infoFocusTarget = null;
+  });
+}
+
+function openNews() {
+  markNewsAsRead();
+  activePanel.value = 'news';
+}
+
+function openContact(returnPanel = 'info') {
+  contactReturnPanel.value = returnPanel;
+  activePanel.value = 'contact';
+}
+
+function closeContact() {
+  activePanel.value = contactReturnPanel.value;
+}
+
 function handleSelect(result) {
   activePanel.value = null;
   if (result.type === 'station') {
@@ -164,7 +212,9 @@ onUnmounted(() => {
       ref="mapView"
       :sites="filteredSites"
       :has-selected-site="Boolean(site)"
+      :filter-active="filterActive"
       @notify="showToast"
+      @open-filters="activePanel = 'filters'"
     />
 
     <TopBar
@@ -173,12 +223,13 @@ onUnmounted(() => {
       :loading="sitesLoading || stationsLoading"
       :favorite-count="favorites.length"
       :filter-active="filterActive"
+      :has-unread-news="hasUnreadNews"
       @select="handleSelect"
       @activate="ensureStations"
       @reset="resetMap"
       @open-favorites="activePanel = 'favorites'"
       @open-filters="activePanel = 'filters'"
-      @open-info="activePanel = 'info'"
+      @open-info="openInfo"
     />
 
     <MapStatus
@@ -193,7 +244,7 @@ onUnmounted(() => {
 
     <SiteSidebar
       @notify="showToast"
-      @open-info="activePanel = 'info'"
+      @open-info="openInfo"
     />
 
     <LegendCard
@@ -202,7 +253,7 @@ onUnmounted(() => {
       :meta="freshnessMeta"
       :freshness-error="Boolean(freshnessError)"
       @open-filters="activePanel = 'filters'"
-      @open-info="activePanel = 'info'"
+      @open-info="openInfo"
     />
 
     <FavoritesPanel
@@ -211,7 +262,7 @@ onUnmounted(() => {
       @close="activePanel = null"
       @select="handleSelect"
       @remove="removeFromFavorites"
-      @open-info="activePanel = 'info'"
+      @open-info="openInfo"
     />
 
     <FilterPanel
@@ -222,7 +273,7 @@ onUnmounted(() => {
       :error="Boolean(freshnessError)"
       :result-count="filteredSites.length"
       @close="activePanel = null"
-      @open-info="activePanel = 'info'"
+      @open-info="openInfo"
     />
 
     <InfoPanel
@@ -230,13 +281,21 @@ onUnmounted(() => {
       :meta="freshnessMeta"
       :site-count="rawSites.length"
       :station-count="stations.length"
-      @close="activePanel = null"
-      @open-contact="activePanel = 'contact'"
+      :has-unread-news="hasUnreadNews"
+      @close="closeInfo"
+      @open-contact="openContact('info')"
+      @open-news="openNews"
+    />
+
+    <NewsPanel
+      v-if="activePanel === 'news'"
+      @close="activePanel = 'info'"
+      @open-contact="openContact('news')"
     />
 
     <ContactPanel
       v-if="activePanel === 'contact'"
-      @close="activePanel = 'info'"
+      @close="closeContact"
     />
 
     <Transition name="toast">
